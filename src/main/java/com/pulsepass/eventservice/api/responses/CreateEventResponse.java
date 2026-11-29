@@ -1,0 +1,40 @@
+package com.pulsepass.eventservice.api.responses;
+
+import com.pulsepass.eventservice.api.responses.definitions.CityResponse;
+import com.pulsepass.eventservice.domain.entities.Event;
+import java.time.Instant;
+import java.time.ZoneOffset;
+
+public record CreateEventResponse(
+        String eventKey,
+        String organizationKey,
+        String name,
+        String description,
+        String venueName,
+        String address,
+        String coverImageUrl,
+        Instant startsAt,
+        Instant gatesOpenAt,
+        Instant salesOpenAt,
+        String eventStatus,
+        CityResponse city
+) {
+
+    public static CreateEventResponse fromEntity(Event event) {
+        var gatesOpenAt = event.getGatesOpenAt();
+        return new CreateEventResponse(
+                event.getEventKey(),
+                event.getOrganizationKey(),
+                event.getName(),
+                event.getDescription(),
+                event.getVenueName(),
+                event.getAddress(),
+                event.getCoverImageUrl(),
+                event.getStartsAt().toInstant(ZoneOffset.UTC),
+                gatesOpenAt == null ? null : gatesOpenAt.toInstant(ZoneOffset.UTC),
+                event.getSalesOpenAt().toInstant(ZoneOffset.UTC),
+                event.getEventStatus().getEnumerator(),
+                CityResponse.fromEntity(event.getCity())
+        );
+    }
+}

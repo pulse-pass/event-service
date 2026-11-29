@@ -11,8 +11,8 @@ import static org.mockito.Mockito.when;
 
 import com.pulsepass.eventservice.application.dtos.input.CreateEventDTO;
 import com.pulsepass.eventservice.application.dtos.input.UpdateEventDTO;
-import com.pulsepass.eventservice.common.DateHandlers;
 import com.pulsepass.eventservice.application.services.EventService;
+import com.pulsepass.eventservice.common.DateHandlers;
 import com.pulsepass.eventservice.domain.UnitOfWork;
 import com.pulsepass.eventservice.domain.entities.City;
 import com.pulsepass.eventservice.domain.entities.Event;
